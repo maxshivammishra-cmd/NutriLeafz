@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water Level Dashboard</title>
+  <script>
+    // Function to fetch the latest data from the Web App (Google Apps Script)
+    function fetchWaterData() {
+      fetch('https://script.google.com/macros/s/AKfycbzVCxnTcR2lJqr4JS4zOoHun8ajxXFGOjeT4ROSpldyS_t7FOxSp2OIdBtyGnM4p0fp/exec')  // Replace with your Web App URL
+        .then(response => response.json())
+        .then(data => {
+          // Display the fetched data on the webpage
+          document.getElementById('timestamp').innerText = 'Timestamp: ' + data.timestamp;
+          document.getElementById('waterLevel').innerText = 'Water Level: ' + data.waterLevel + ' cm';
+          document.getElementById('status').innerText = 'Status: ' + data.status;
+          document.getElementById('roWater').innerText = 'RO Water: ' + data.roWater + ' Liters';
+          document.getElementById('percentageFilled').innerText = 'Tank Filled: ' + data.percentageFilled.toFixed(2) + '%';
+        })
+        .catch(error => console.error('Error fetching data:', error));
+    }
+
+    window.onload = fetchWaterData;  // Fetch data when the page is loaded
+  </script>
+</head>
+<body>
+  <h1>Water Level Dashboard</h1>
+  <p id="timestamp"></p>
+  <p id="waterLevel"></p>
+  <p id="status"></p>
+  <p id="roWater"></p>
+  <p id="percentageFilled"></p>
+</body>
+</html>
